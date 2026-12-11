@@ -2,9 +2,9 @@ import {
   BasicDialogHeader,
   BasicField,
   BasicInput,
+  BrowserDialogContent,
   Button,
   Dialog,
-  DialogContent,
   DialogTrigger,
   InputGroup,
   Tooltip,
@@ -46,10 +46,10 @@ export const InputFieldWithTypeBrowser = ({ value, onChange, message }: InputFie
           </TooltipProvider>
         </InputGroup>
       </BasicField>
-      <DialogContent style={{ height: '80vh' }}>
+      <BrowserDialogContent>
         <BasicDialogHeader title={t('dialog.typeBrowser.title')} description={t('dialog.typeBrowser.description')} />
         <Browser onChange={onChange} close={() => setOpen(false)} value={value} />
-      </DialogContent>
+      </BrowserDialogContent>
     </Dialog>
   );
 };
