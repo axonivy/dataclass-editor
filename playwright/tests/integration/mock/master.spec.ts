@@ -39,12 +39,12 @@ test.describe('add field', () => {
       await expect(editor.table.row(6).badge('P').locator).toBeHidden();
     });
 
-    test('keyboard', async () => {
+    test('keyboard', async ({ browserName }) => {
       await editor.page.keyboard.press('a');
       await expect(editor.add.locator).toBeVisible();
       await editor.add.name.locator.fill('testAttribute');
       await editor.add.expectToHaveValues('testAttribute', 'String');
-      await editor.page.keyboard.press('ControlOrMeta+Enter');
+      await editor.page.keyboard.press(browserName === 'webkit' ? 'Meta+Enter' : 'Control+Enter');
       await expect(editor.add.locator).toBeVisible();
       await editor.add.expectToHaveValues('', 'String');
       await editor.page.keyboard.press('Escape');
