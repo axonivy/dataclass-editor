@@ -75,7 +75,7 @@ export const DataClassType = () => {
     <Collapsible>
       <CollapsibleTrigger>{t('label.classType')}</CollapsibleTrigger>
       <CollapsibleContent>
-        <BasicSelect value={classType} items={items} onValueChange={setClassType} />
+        <BasicSelect value={classType} items={items} onValueChange={value => setClassType(value as ClassType)} />
       </CollapsibleContent>
     </Collapsible>
   );

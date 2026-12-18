@@ -96,7 +96,7 @@ export const FieldEntityAssociation = () => {
               message={messages.CARDINALITY ?? cardinalityMessage(cardinality)}
               aria-label={t('label.cardinality')}
             >
-              <BasicSelect value={cardinality} emptyItem items={cardinalities} onValueChange={setCardinality} />
+              <BasicSelect value={cardinality} emptyItem items={cardinalities} onValueChange={value => setCardinality(value as Association)} />
             </BasicField>
             <BasicField label={t('label.cascade')}>
               <FieldEntityCascadeTypeCheckbox label={cascadeTypeLabels.ALL} cascadeType='ALL' />
